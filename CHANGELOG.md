@@ -23,6 +23,7 @@ All notable public changes to PalLaunch will be documented here. This project us
 - Removed machine-specific examples from public-facing documentation and regression fixtures.
 - Release builds no longer produce PDB debug symbols for published packages.
 - Public documentation now identifies PalLaunch by TyTech Games and describes its AI-generated implementation and limited, best-effort maintenance model.
+- Public documentation now clarifies that the included Workshop, loose Pak, UE4SS detection, and related mod workflows have not yet been validated by the project owner on a live modded Palworld server.
 
 ### Security
 

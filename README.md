@@ -16,8 +16,7 @@ PalLaunch is an independent, unofficial community project. It is not affiliated 
 - Save, view connected players, and request a safe shutdown through Palworld's local REST API.
 - Restart after a crash with a visible delay and cancellation; intentional exits do not restart.
 - Review and apply dedicated-server updates with SteamCMD after creating a backup.
-- Manage Palworld Steam Workshop server mods and import loose `.pak` mods.
-- Detect UE4SS installations without downloading or replacing version-sensitive builds automatically.
+- Includes mod-management tools for Steam Workshop server mods and loose `.pak` imports, plus UE4SS detection; these workflows are less extensively live-tested than the core server-management features.
 - Display and copy the public server address while the server is running.
 - Avoid recurring metrics polling; player data refreshes only when requested.
 
@@ -27,6 +26,8 @@ PalLaunch is an independent, unofficial community project. It is not affiliated 
 - The Microsoft .NET 10 Desktop Runtime (x64) for a framework-dependent build.
 - An installed Palworld dedicated server. PalLaunch does not include Palworld server files, SteamCMD, mods, or UE4SS.
 - SteamCMD is optional and is only needed for the guided dedicated-server update workflow.
+
+The current framework-dependent release candidate requires the Microsoft .NET 10 Desktop Runtime (x64). A self-contained Windows x64 release candidate, which bundles the required runtime components, is also being evaluated. Final public packaging has not yet been selected.
 
 ## Use with an existing server
 
@@ -61,6 +62,8 @@ Open **Edit world settings** while the server is stopped. PalLaunch combines the
 Do not treat launcher backups as the only backup of a production server. Periodically copy the complete `Pal/Saved` folder to separate storage.
 
 ## Mods
+
+> **Mod-management status:** PalLaunch includes tools for Steam Workshop server mods, loose `.pak` imports, and UE4SS detection. These features have not yet been validated by the project owner in a live modded Palworld server environment. Use them cautiously, keep complete backups, and follow each mod author's current dedicated-server compatibility and installation instructions.
 
 First prove that the unmodded existing server launches correctly. Then add one mod at a time, read the mod author's dedicated-server and client requirements, and test before adding another.
 
