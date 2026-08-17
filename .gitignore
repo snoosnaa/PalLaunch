@@ -1,0 +1,34 @@
+# .NET and Visual Studio build output
+**/bin/
+**/obj/
+**/.build-appdata/
+.vs/
+artifacts/
+publish/
+*.zip
+
+# User-specific IDE files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs, crash dumps, and local test output
+*.log
+*.dmp
+TestResults/
+
+# Local launcher/server data and credentials
+PalLaunch.config.json
+PalLaunch Backups/
+Pal/Saved/
+Mods/
+steamcmd/
+
+# Release-only debug symbols
+*.pdb
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

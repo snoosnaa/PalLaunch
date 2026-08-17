@@ -1,0 +1,73 @@
+﻿<Window x:Class="PalLaunch.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PalLaunch"
+        mc:Ignorable="d"
+        Title="PalLaunch — Palworld Server" Height="780" Width="1060" MinHeight="700" MinWidth="940"
+        Background="#0D1720" Foreground="#EEF7F3" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Card" Color="#152631"/><SolidColorBrush x:Key="Muted" Color="#9CB0B8"/>
+        <Style TargetType="TextBox"><Setter Property="Margin" Value="0,5,0,10"/><Setter Property="Padding" Value="10,7"/><Setter Property="Background" Value="#203640"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#36515C"/></Style>
+        <Style TargetType="PasswordBox"><Setter Property="Margin" Value="0,5,0,10"/><Setter Property="Padding" Value="10,7"/><Setter Property="Background" Value="#203640"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#36515C"/></Style>
+        <Style TargetType="Button"><Setter Property="Padding" Value="14,9"/><Setter Property="Margin" Value="4"/><Setter Property="Background" Value="#2A8F78"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/></Style>
+        <Style TargetType="CheckBox"><Setter Property="Margin" Value="0,6"/><Setter Property="Foreground" Value="#EEF7F3"/></Style>
+        <Style TargetType="Label"><Setter Property="Foreground" Value="#B8C9CD"/><Setter Property="Padding" Value="0"/></Style>
+    </Window.Resources>
+    <Grid Margin="24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel><TextBlock Text="PalLaunch" FontSize="30" FontWeight="SemiBold"/><TextBlock Text="Your Palworld server, without the guesswork." Foreground="{StaticResource Muted}" FontSize="14"/></StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right"><Border Background="#203640" CornerRadius="18" Padding="15,7" HorizontalAlignment="Right"><TextBlock x:Name="StatusText" Text="● Server stopped" Foreground="#AFC2C8"/></Border><StackPanel x:Name="PublicEndpointPanel" Orientation="Horizontal" Visibility="Collapsed" HorizontalAlignment="Right"><TextBlock x:Name="PlayerStatusText" Text="Players: checking…" Foreground="#D6E5DF" VerticalAlignment="Center" FontWeight="SemiBold"/><Button Content="Refresh" Click="RefreshPlayers_Click" Padding="8,4" Background="#36515C"/><Button Content="View players" Click="ViewPlayers_Click" Padding="8,4" Background="#36515C"/><TextBlock Text="  •  " Foreground="#687D85" VerticalAlignment="Center"/><TextBlock x:Name="PublicEndpointText" Foreground="#B8C9CD" VerticalAlignment="Center"/><Button Content="Copy address" Click="CopyEndpoint_Click" Padding="8,4" Background="#36515C"/></StackPanel></StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+            <Border Background="{StaticResource Card}" CornerRadius="10" Padding="22"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ServerInputsPanel">
+                <TextBlock Text="Server" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                <Label Content="Server folder"/><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="ServerPathBox" Margin="0,5,8,10" IsReadOnly="True" ToolTip="Folder containing PalServer.exe"/><Button Grid.Column="1" Content="Choose…" Click="ChooseServer_Click" Margin="0,5,0,10"/></Grid>
+                <TextBlock x:Name="PathHint" Text="Choose the folder that contains PalServer.exe. Existing worlds stay exactly where they are." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                <Label Content="Server name"/><TextBox x:Name="ServerNameBox" LostFocus="Input_Changed" SpellCheck.IsEnabled="False" ToolTip="Loaded from PalWorldSettings.ini. Type a replacement or edit it normally."/>
+                <Label Content="Server password (optional)"/>
+                <Grid><PasswordBox x:Name="PasswordBox" PasswordChanged="Password_Changed"/><TextBox x:Name="VisiblePasswordBox" Visibility="Collapsed" TextChanged="VisiblePassword_Changed"/></Grid>
+                <CheckBox x:Name="ShowPasswordCheck" Content="Show password" Checked="ShowPassword_Changed" Unchecked="ShowPassword_Changed" Margin="0,-5,0,10"/>
+                <Label Content="Administrator password"/><Grid><PasswordBox x:Name="AdminPasswordBox" PasswordChanged="AdminPassword_Changed"/><TextBox x:Name="VisibleAdminPasswordBox" Visibility="Collapsed" TextChanged="VisibleAdminPassword_Changed"/></Grid>
+                <CheckBox x:Name="ShowAdminPasswordCheck" Content="Show administrator password" Checked="ShowAdminPassword_Changed" Unchecked="ShowAdminPassword_Changed" Margin="0,-5,0,2"/>
+                <TextBlock Text="Required for Save world, player count, and Stop safely. A new value takes effect after PalServer restarts." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel><Label Content="Game port (UDP)"/><TextBox x:Name="GamePortBox" Text="8211" TextChanged="Input_Changed" ToolTip="Players connect through this UDP port."/></StackPanel>
+                    <StackPanel Grid.Column="2"><Label Content="Steam query port (UDP)"/><TextBox x:Name="QueryPortBox" Text="27015" TextChanged="Input_Changed" ToolTip="Leave 27015 for most servers. Change it when another game server already uses that UDP port. Adds -queryport."/></StackPanel>
+                </Grid>
+                <Label Content="Maximum players"/><TextBox x:Name="PlayersBox" Text="32" TextChanged="Input_Changed"/>
+                <Button Content="⚙  Edit world settings…" Click="OpenSettings_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0"/>
+            </StackPanel></ScrollViewer></Border>
+            <Border Grid.Column="2" Background="{StaticResource Card}" CornerRadius="10" Padding="22"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="StartupInputsPanel">
+                <TextBlock Text="Startup options" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <CheckBox x:Name="PublicLobbyCheck" Content="List as a community server" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Adds -publiclobby so the server can appear in the community server list."/>
+                <TextBlock Text="Adds -publiclobby. Port forwarding and firewall rules are still required." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="22,-2,0,6"/>
+                <CheckBox x:Name="PerfCheck" Content="Legacy multithread arguments" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Adds -useperfthreads -NoAsyncLoadingThread -UseMultithreadForDS. Palworld 1.0+ may perform better without these."/>
+                <TextBlock Text="Compatibility option. Since Palworld 1.0, leaving these off may improve performance." Foreground="#F0C987" TextWrapping="Wrap" Margin="22,-2,0,6"/>
+                <CheckBox x:Name="JsonLogCheck" Content="Write logs in JSON format" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Adds -logformat=json instead of the normal text log format."/>
+                <CheckBox x:Name="ShowServerConsoleCheck" Content="Show server console window" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Off by default for quiet background operation. Enable only when you need to watch PalServer's raw console log."/>
+                <CheckBox x:Name="AutoRestartCheck" Content="Restart automatically after a crash" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Restarts only when PalServer reports a non-zero exit code. Normal exits and stops requested from PalLaunch do not restart."/>
+                <Grid Margin="22,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="75"/></Grid.ColumnDefinitions><TextBlock Text="Restart delay (seconds)" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><TextBox x:Name="RestartDelayBox" Grid.Column="1" Text="30" TextChanged="Input_Changed" Margin="0" ToolTip="A setting change during the countdown cancels the pending restart."/></Grid>
+                <CheckBox x:Name="CheckUpdatesCheck" Content="Open Update Center before each launch" Checked="Input_Changed" Unchecked="Input_Changed" ToolTip="Prompts before launch. Updates are never installed silently."/>
+                <Button Content="↻  Open Update Center…" Click="OpenUpdates_Click" HorizontalAlignment="Stretch" Background="#36515C"/>
+                <CheckBox x:Name="ManualIpCheck" Content="Set public IP manually" Checked="ManualIp_Changed" Unchecked="ManualIp_Changed"/>
+                <TextBox x:Name="PublicIpBox" IsEnabled="False" TextChanged="Input_Changed" ToolTip="Only useful for community servers when automatic public-IP detection fails."/>
+                <Label Content="Extra arguments (advanced)" Margin="0,8,0,0"/><TextBox x:Name="ExtraArgsBox" TextChanged="Input_Changed" ToolTip="Arguments are appended exactly as entered. Avoid duplicating options shown above."/>
+                <Separator Margin="0,14" Background="#36515C"/>
+                <TextBlock Text="Mods" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <TextBlock x:Name="ModsStatusText" Text="Choose a server folder to inspect mod support." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Button Content="★  Manage Steam Workshop mods…" Click="Workshop_Click" HorizontalAlignment="Stretch"/>
+                <WrapPanel><Button Content="Open legacy Paks" Click="OpenPaks_Click"/><Button Content="Open UE4SS Mods" Click="OpenUe4ss_Click"/><Button Content="Add legacy mod files…" Click="InstallMods_Click"/></WrapPanel>
+                <Button Content="UE4SS setup &amp; safety…" Click="Ue4ssHelp_Click" HorizontalAlignment="Stretch" Background="#36515C"/>
+            </StackPanel></ScrollViewer></Border>
+        </Grid>
+        <Grid Grid.Row="2" Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="CommandPreview" Text="Choose a server folder to begin." Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTipService.ShowDuration="30000"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal"><Button x:Name="CancelRestartButton" Content="Cancel restart" Click="CancelRestart_Click" Visibility="Collapsed" Background="#8E6B4A"/><Button x:Name="SaveWorldButton" Content="Save world" Click="SaveWorld_Click" IsEnabled="False" Background="#36515C"/><Button x:Name="StopButton" Content="Stop safely" Click="Stop_Click" IsEnabled="False" Background="#8E524A"/><Button x:Name="StartButton" Content="▶  Start server" Click="Start_Click" Padding="25,11"/></StackPanel>
+        </Grid>
+    </Grid>
+</Window>
