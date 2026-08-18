@@ -107,4 +107,6 @@ PalLaunch is free and open source under the [MIT License](LICENSE). Copyright (c
 
 ## Support
 
-PalLaunch is free and open source. An optional TyTech Games support link may be added in the future for people who want to support future free projects. Donations will not purchase support or guaranteed maintenance. No support or donation URL currently exists.
+PalLaunch is free and open source. If you find it useful and want to support future free TyTech Games projects, optional support is available through [Ko-fi](https://ko-fi.com/tytechgames).
+
+Donations do not purchase support, guaranteed updates, priority fixes, or any additional software rights beyond the MIT License.
